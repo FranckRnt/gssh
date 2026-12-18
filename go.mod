@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/pkg/sftp v1.13.13
-	golang.org/x/crypto v0.58.0
+	golang.org/x/crypto v0.62.0
 	golang.org/x/term v0.49.0
 	gopkg.in/yaml.v3 v3.0.1
 )
