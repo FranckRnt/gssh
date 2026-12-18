@@ -457,6 +457,21 @@ gssh attempts authentication in this order:
 
 If the key is protected by a passphrase, gssh prompts for it interactively.
 
+### Host key verification
+
+For commands and SFTP, gssh checks the bastion and each target against
+`~/.ssh/known_hosts` (or `--known-hosts <path>`). The file must exist.
+On first use, gssh saves a new host's key automatically. It rejects changed
+or revoked keys. For sensitive hosts, verify and install the key before first use.
+
+If a record is unreadable, gssh stops and reports the file and line number.
+Verify the correct key through a trusted channel before repairing the entry.
+When upgrading to `x/crypto` v0.62.0, migrate legacy DSA (`ssh-dss`) host and
+user keys to a supported type such as Ed25519.
+
+`--insecure` skips host key verification for both the bastion and the targets.
+It leaves the file untouched and exposes connections to impersonation.
+
 ## Log file
 
 After each execution, gssh writes a JSON file `gssh-YYYY-MM-DD_HH-MM-SS.log` to the log directory. By default, this directory is `~/.gssh/logs/`. It can be changed via the `-L` flag or the `log_dir` key in `~/.gssh/config.yaml`. The directory is created automatically if it does not exist.
